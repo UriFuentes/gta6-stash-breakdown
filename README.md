@@ -74,8 +74,8 @@ To go back to normal, delete the file. The mod makes a new one the next time you
 | VODKA (the original) | Should work from 0.1.8, the same way as Vodka Continued's Legacy mode. Not tested in the game yet. |
 | PengVIn | No. It runs on Linux and this is a Windows mod. |
 
-**What was tested in the game:** narcotics with one and two bags, and that the rows follow what you pick up
-and put away. The layout from 0.1.7 on was only tested outside the game. The jewelry row has not been seen in the game yet.
+**What was tested in the game, on Darner:** the layout, narcotics with one and two bags, marked bills with one,
+and that the rows follow what you pick up and put away. The jewelry row has not been seen in the game yet.
 
 ## How it works
 
