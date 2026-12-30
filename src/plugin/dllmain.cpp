@@ -24,7 +24,7 @@ std::filesystem::path iniPath() {
 
 DWORD WINAPI worker(LPVOID) {
   using namespace std::chrono_literals;
-  logLine("StashBreakdown 0.1.7 loaded");
+  logLine("StashBreakdown 0.1.8 loaded");
   const auto img = findTitleImage(120s);
   if (!img) {
     logLine("GTA VI 1.0.2.1 not found: mod idle");

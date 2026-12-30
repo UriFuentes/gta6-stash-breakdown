@@ -6,11 +6,12 @@
 #include <vector>
 
 #include "game/addresses.h"
+#include "game/image.h"
 #include "game/vodka_owned.h"
 
 // Every function the mod hooks or calls holds the expected code in both game executables.
 TEST(Addresses, MatchTheInstalledGame) {
-  int seen = 0;
+  int seen = 0, rewritten = 0;
   for (const char* path : {R"(C:\GTAVI\Grand Theft Auto VI\game\game_scarlett_master.exe)",
                            R"(C:\GTAVI\Grand Theft Auto VI\game\native\darner.exe)"}) {
     std::ifstream f(path, std::ios::binary);
@@ -31,12 +32,28 @@ TEST(Addresses, MatchTheInstalledGame) {
         f.seekg(static_cast<std::streamoff>(off) + fn.rva - va);
         f.read(reinterpret_cast<char*>(got.data()), got.size());
         EXPECT_EQ(got, fn.bytes) << path << " rva " << std::hex << fn.rva;
+        // The same code after a runner's loader has replaced every `mov reg, gs:[58h]` in it.
+        std::array<std::uint8_t, 32> code{};
+        f.seekg(static_cast<std::streamoff>(off) + fn.rva - va);
+        f.read(reinterpret_cast<char*>(code.data()), code.size());
+        for (std::size_t k = 0; k + 9 <= code.size(); ++k) {
+          constexpr std::array<std::uint8_t, 5> kSlot{0x25, 0x58, 0, 0, 0};
+          if (code[k] != 0x65 || (code[k + 1] & 0xFB) != 0x48 || code[k + 2] != 0x8B ||
+              (code[k + 3] & 0xC7) != 4 || !std::equal(kSlot.begin(), kSlot.end(), &code[k + 4]))
+            continue;
+          constexpr std::array<std::uint8_t, 9> kCall{0xE8, 0x10, 0x20, 0x30, 0x40, 0x0F, 0x1F, 0x40, 0};
+          std::ranges::copy(kCall, &code[k]);
+          ++rewritten;
+        }
+        std::copy_n(code.begin(), got.size(), got.begin());
+        EXPECT_TRUE(codeMatches(got, fn.bytes)) << path << " rva " << std::hex << fn.rva;
         found = true;
       }
       EXPECT_TRUE(found) << std::hex << fn.rva;
     }
   }
   if (seen == 0) GTEST_SKIP() << "game exe not present";
+  EXPECT_GE(rewritten, 2 * seen);  // both heap functions
 }
 
 TEST(Addresses, TheTickEntryPointsAtTheMinimapUpdate) {

@@ -128,8 +128,9 @@ bool modStart(const ImageInfo& image, const rows::Settings& settings) {
   gBase = image.base;
   modSetSettings(settings);
   for (const rva::Fn& f : rva::kAll) {
-    if (std::memcmp(reinterpret_cast<const void*>(gBase + f.rva), f.bytes.data(),
-                    f.bytes.size()) != 0) {
+    rva::Bytes16 live;
+    std::memcpy(live.data(), reinterpret_cast<const void*>(gBase + f.rva), live.size());
+    if (!codeMatches(live, f.bytes)) {
       char b[96];
       std::snprintf(b, sizeof b, "unexpected code at rva 0x%08X: mod idle", f.rva);
       logLine(b);

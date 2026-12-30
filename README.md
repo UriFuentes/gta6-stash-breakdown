@@ -9,7 +9,7 @@ get a smaller row for **narcotics**, **jewelry** and **marked bills**, each with
 
 ## Before you start
 
-- You need the **Darner** runner. Other runners are [not supported yet](#does-it-work-with-my-runner).
+- You need a runner that loads `.asi` mods, such as Darner. See [Does it work with my runner?](#does-it-work-with-my-runner)
 - You need the Xbox Series X version of the game, build **1.0.2.1**.
 
 On anything else the mod turns itself off and changes nothing.
@@ -19,13 +19,16 @@ On anything else the mod turns itself off and changes nothing.
 1. **Close the game.**
 2. Download **`StashBreakdown.zip`** from the [latest release](../../releases/latest).
 3. Open the zip. You need the file **`StashBreakdown.asi`**.
-4. Press **Windows + R**, paste this and press Enter. It opens Darner's `mods` folder:
+4. Open your runner's `mods` folder:
 
-   ```
-   %LOCALAPPDATA%\darner\mods
-   ```
+   | Runner | How to open it |
+   | --- | --- |
+   | Darner | Press **Windows + R**, paste `%LOCALAPPDATA%\darner\mods` and press Enter |
+   | VODKA | Press **Windows + R**, paste `%LOCALAPPDATA%\VODKA\mods` and press Enter |
+   | Vodka Continued | In the launcher: **Mods > Folders > Open folder** |
+   | Larp More Better | Open the `mods` folder next to `larp-launcher.exe` |
 
-   If Windows cannot find it, open `%LOCALAPPDATA%\darner` instead and make a folder named `mods` there.
+   If there is no `mods` folder yet, make one in that place.
 5. Drag `StashBreakdown.asi` into that folder. Do not put it in a subfolder.
 6. Start the game and put on a stash bag with something in it. The rows appear under the total.
 
@@ -65,12 +68,14 @@ To go back to normal, delete the file. The mod makes a new one the next time you
 
 | Runner | Status |
 | --- | --- |
-| Darner | Works. |
-| VODKA, Vodka Continued, Larp More Better | Not yet. They change a piece of the game's code that the mod checks, so it should turn itself off. |
+| Darner | Works. Tested in the game. |
+| Vodka Continued 1.1.4 | Made to work from 0.1.8, both Native and Legacy. Checked against its source code, not tested in the game yet. |
+| Larp More Better 0.9.1 | Made to work from 0.1.8. Checked against its source code, not tested in the game yet. The mod turns itself off if you switch on `LARP_RECOMP`, which is off normally. |
+| VODKA (the original) | Should work from 0.1.8, the same way as Vodka Continued's Legacy mode. Not tested in the game yet. |
 | PengVIn | No. It runs on Linux and this is a Windows mod. |
 
 **What was tested in the game:** narcotics with one and two bags, and that the rows follow what you pick up
-and put away. Version 0.1.7 has a new layout that was only tested outside the game. The jewelry row has not been seen in the game yet.
+and put away. The layout from 0.1.7 on was only tested outside the game. The jewelry row has not been seen in the game yet.
 
 ## How it works
 
@@ -95,7 +100,7 @@ You need the Visual Studio 2022 Build Tools (C++) and CMake 3.28 or newer.
     powershell -ExecutionPolicy Bypass -File tools\build.ps1 -Config Release
 
 The mod ends up in `build\Release\StashBreakdown.asi`. `tools\package.ps1` packs it into a zip in `dist`,
-and `tools\install-mod.ps1` copies it into Darner's `mods` folder.
+and `tools\install-mod.ps1` copies it into Darner's `mods` folder (`-Runner Vodka` or `-Runner Both` for VODKA).
 
 ## Credits
 

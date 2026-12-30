@@ -1,11 +1,15 @@
-STASH BREAKDOWN for GTA 6 (Darner runner, game build 1.0.2.1)
+STASH BREAKDOWN for GTA 6 (game build 1.0.2.1)
 
 INSTALL
 1. Close the game.
-2. Press Windows + R, paste this and press Enter:
-      %LOCALAPPDATA%\darner\mods
-   If Windows cannot find it, open %LOCALAPPDATA%\darner instead
-   and make a folder named "mods" there.
+2. Open your runner's mods folder:
+      Darner:           press Windows + R, paste %LOCALAPPDATA%\darner\mods
+                        and press Enter
+      VODKA:            press Windows + R, paste %LOCALAPPDATA%\VODKA\mods
+                        and press Enter
+      Vodka Continued:  in the launcher, Mods > Folders > Open folder
+      Larp More Better: the mods folder next to larp-launcher.exe
+   If there is no mods folder yet, make one in that place.
 3. Drag StashBreakdown.asi into that folder (not into a subfolder).
 4. Start the game and put on a stash bag with something in it.
 
