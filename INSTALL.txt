@@ -1,0 +1,23 @@
+STASH BREAKDOWN for GTA 6 (Darner runner, game build 1.0.2.1)
+
+INSTALL
+1. Close the game.
+2. Press Windows + R, paste this and press Enter:
+      %LOCALAPPDATA%\darner\mods
+   If Windows cannot find it, open %LOCALAPPDATA%\darner instead
+   and make a folder named "mods" there.
+3. Drag StashBreakdown.asi into that folder (not into a subfolder).
+4. Start the game and put on a stash bag with something in it.
+
+UPDATE
+Close the game and replace the old StashBreakdown.asi with the new one.
+
+REMOVE
+Close the game and delete StashBreakdown.asi.
+
+SETTINGS
+The first run creates StashBreakdown\StashBreakdown.ini in the mods folder.
+Saving it changes the rows while you play.
+
+NOTHING SHOWS UP?
+Read StashBreakdown\StashBreakdown.log in the mods folder. It says why.
