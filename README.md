@@ -7,6 +7,10 @@ get a smaller row for **narcotics**, **jewelry** and **marked bills**, each with
 
 *A mockup of the normal layout.*
 
+> **This mod is vibecoded.** The code and the icons were made with AI (Claude). I test it in my own game, but not on every
+> runner and setup, so expect a bug here and there. Use it at your own risk, and please
+> [open an issue](../../issues) if something looks wrong.
+
 ## Before you start
 
 - You need a runner that loads `.asi` mods, such as Darner. See [Does it work with my runner?](#does-it-work-with-my-runner)
